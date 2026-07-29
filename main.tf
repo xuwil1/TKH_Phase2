@@ -23,7 +23,12 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "example" {
     }
   }
 }
-
+resource "aws_s3_bucket_versioning" "versioning" {
+  bucket = aws_s3_bucket.vulnerable_vault.id
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
 resource "random_id" "id" {
   byte_length = 4
 }
